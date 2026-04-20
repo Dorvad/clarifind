@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- ============================================================
        HEADER / NAV
@@ -66,7 +67,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- ============================================================
          HERO SECTION
@@ -740,6 +741,33 @@
       </div>
     </section>
 
+    <!-- ============================================================
+         ACCESSIBILITY + PRIVACY
+    ============================================================ -->
+    <section class="compliance" id="privacy-accessibility" aria-labelledby="compliance-heading">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label" aria-hidden="true">07 — Compliance</div>
+          <h2 id="compliance-heading" class="section-title">Accessibility & Privacy</h2>
+          <p class="section-intro">This website includes an accessibility toolbar and a privacy notice aligned with Israeli requirements (including expectations under Privacy Protection Law Amendment 13).</p>
+        </div>
+
+        <div class="compliance-grid">
+          <article class="compliance-card">
+            <h3>Accessibility declaration (Hebrew)</h3>
+            <p>האתר כולל תפריט נגישות עם אפשרויות להגדלת טקסט, ניגודיות גבוהה, הדגשת קישורים, עצירת אנימציות ושינוי גופן לקריא יותר.</p>
+            <p>במידה ונתקלתם בקושי, ניתן לפנות לרכז/ת נגישות בדוא"ל: <a href="mailto:Dor1612@gmail.com">Dor1612@gmail.com</a>.</p>
+          </article>
+
+          <article class="compliance-card">
+            <h3>Privacy rights & contact</h3>
+            <p>We collect only essential technical data for website operation. Optional analytics/tracking is disabled by default and can be explicitly enabled by visitors.</p>
+            <p>You may request access, correction, deletion, or information about processing purposes by contacting: <a href="mailto:Dor1612@gmail.com">Dor1612@gmail.com</a>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============================================================
@@ -770,6 +798,7 @@
           <a href="#experience">Experience</a>
           <a href="#approach">Approach</a>
           <a href="#contact">Contact</a>
+          <a href="#privacy-accessibility">Privacy & Accessibility</a>
         </nav>
 
         <div class="footer-legal">
@@ -778,6 +807,34 @@
       </div>
     </div>
   </footer>
+
+  <button class="accessibility-toggle" id="accessibility-toggle" aria-expanded="false" aria-controls="accessibility-panel">
+    נגישות
+  </button>
+
+  <aside class="accessibility-panel" id="accessibility-panel" aria-label="Accessibility tools" hidden>
+    <h2>Accessibility tools</h2>
+    <div class="accessibility-actions">
+      <button type="button" data-accessibility="font-plus">A+</button>
+      <button type="button" data-accessibility="font-minus">A-</button>
+      <button type="button" data-accessibility="toggle-contrast">High contrast</button>
+      <button type="button" data-accessibility="toggle-links">Underline links</button>
+      <button type="button" data-accessibility="toggle-readable-font">Readable font</button>
+      <button type="button" data-accessibility="toggle-motion">Pause animations</button>
+      <button type="button" data-accessibility="reset">Reset</button>
+    </div>
+  </aside>
+
+  <section class="privacy-consent" id="privacy-consent" role="dialog" aria-live="polite" aria-label="Privacy preferences" hidden>
+    <div class="privacy-consent-inner">
+      <h2>Privacy preferences</h2>
+      <p>Essential cookies are always on. Optional analytics is off by default unless you opt in.</p>
+      <div class="privacy-consent-actions">
+        <button type="button" class="btn btn-primary" id="accept-privacy">Accept essentials only</button>
+        <button type="button" class="btn btn-ghost" id="accept-analytics">Enable optional analytics</button>
+      </div>
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>
