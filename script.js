@@ -19,6 +19,8 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initAccessibilityTools();
+  initPrivacyConsent();
 
   /* ==========================================================
      1. GSAP SETUP
@@ -33,6 +35,102 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   waitForGSAP(init);
+
+  function initAccessibilityTools() {
+    const toggleButton = document.getElementById('accessibility-toggle');
+    const panel = document.getElementById('accessibility-panel');
+    if (!toggleButton || !panel) return;
+
+    const STORAGE_KEY = 'clarifind-accessibility';
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+    let fontScale = Number(saved.fontScale || 100);
+    const applyFontScale = () => {
+      fontScale = Math.max(90, Math.min(130, fontScale));
+      document.documentElement.style.fontSize = `${fontScale}%`;
+    };
+
+    const applyToggleClass = (name, active) => {
+      document.body.classList.toggle(name, Boolean(active));
+    };
+
+    const saveState = () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        fontScale,
+        highContrast: document.body.classList.contains('acc-high-contrast'),
+        links: document.body.classList.contains('acc-links'),
+        readableFont: document.body.classList.contains('acc-readable-font'),
+        motionOff: document.body.classList.contains('acc-motion-off')
+      }));
+    };
+
+    const syncMotionPreference = () => {
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      const motionOff = document.body.classList.contains('acc-motion-off');
+      if (motionOff) {
+        gsap.globalTimeline.pause();
+        ScrollTrigger.getAll().forEach(trigger => trigger.disable(false));
+      } else {
+        gsap.globalTimeline.resume();
+        ScrollTrigger.getAll().forEach(trigger => trigger.enable(false, true));
+      }
+    };
+
+    applyFontScale();
+    applyToggleClass('acc-high-contrast', saved.highContrast);
+    applyToggleClass('acc-links', saved.links);
+    applyToggleClass('acc-readable-font', saved.readableFont);
+    applyToggleClass('acc-motion-off', saved.motionOff);
+    syncMotionPreference();
+
+    toggleButton.addEventListener('click', () => {
+      const isOpen = toggleButton.getAttribute('aria-expanded') === 'true';
+      toggleButton.setAttribute('aria-expanded', String(!isOpen));
+      panel.hidden = isOpen;
+    });
+
+    panel.addEventListener('click', (e) => {
+      const action = e.target?.dataset?.accessibility;
+      if (!action) return;
+
+      if (action === 'font-plus') fontScale += 5;
+      if (action === 'font-minus') fontScale -= 5;
+      if (action === 'toggle-contrast') document.body.classList.toggle('acc-high-contrast');
+      if (action === 'toggle-links') document.body.classList.toggle('acc-links');
+      if (action === 'toggle-readable-font') document.body.classList.toggle('acc-readable-font');
+      if (action === 'toggle-motion') document.body.classList.toggle('acc-motion-off');
+
+      if (action === 'reset') {
+        fontScale = 100;
+        ['acc-high-contrast', 'acc-links', 'acc-readable-font', 'acc-motion-off']
+          .forEach(className => document.body.classList.remove(className));
+      }
+
+      applyFontScale();
+      syncMotionPreference();
+      saveState();
+    });
+  }
+
+  function initPrivacyConsent() {
+    const banner = document.getElementById('privacy-consent');
+    const essentialsButton = document.getElementById('accept-privacy');
+    const analyticsButton = document.getElementById('accept-analytics');
+    if (!banner || !essentialsButton || !analyticsButton) return;
+
+    const STORAGE_KEY = 'clarifind-privacy-choice';
+    const savedChoice = localStorage.getItem(STORAGE_KEY);
+
+    if (!savedChoice) banner.hidden = false;
+
+    const setChoice = (choice) => {
+      localStorage.setItem(STORAGE_KEY, choice);
+      banner.hidden = true;
+    };
+
+    essentialsButton.addEventListener('click', () => setChoice('essentials_only'));
+    analyticsButton.addEventListener('click', () => setChoice('analytics_opt_in'));
+  }
 
 
   /* ==========================================================

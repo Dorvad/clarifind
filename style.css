@@ -142,6 +142,20 @@ button {
 
 ul { list-style: none; }
 
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-3);
+  background: var(--color-text);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  z-index: 2000;
+}
+.skip-link:focus {
+  left: var(--space-3);
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -210,6 +224,32 @@ em {
 .centered { text-align: center; }
 .section-header.centered .section-intro { margin-left: auto; margin-right: auto; }
 
+.compliance {
+  background: var(--color-accent-light);
+}
+
+.compliance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.compliance-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-sm);
+}
+
+.compliance-card h3 {
+  margin-bottom: var(--space-3);
+}
+
+.compliance-card p + p {
+  margin-top: var(--space-3);
+}
+
 
 /* ============================================================
    4. LAYOUT UTILITIES
@@ -226,6 +266,36 @@ em {
 section {
   padding-top: var(--section-gap);
   padding-bottom: var(--section-gap);
+}
+
+/* Accessibility toggles */
+body.acc-high-contrast {
+  --color-bg: #fff;
+  --color-bg-card: #fff;
+  --color-bg-dark: #000;
+  --color-bg-mid: #f3f3f3;
+  --color-text: #000;
+  --color-text-muted: #111;
+  --color-text-light: #333;
+  --color-accent: #0038ff;
+  --color-accent-mid: #0030db;
+  --color-accent-light: #e9eeff;
+}
+
+body.acc-readable-font {
+  --font-body: Arial, "Helvetica Neue", sans-serif;
+}
+
+body.acc-links a {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+body.acc-motion-off *,
+body.acc-motion-off *::before,
+body.acc-motion-off *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 /* Buttons */
@@ -1727,5 +1797,87 @@ section.hero {
 @media (min-width: 1400px) {
   :root {
     --container-max: 1300px;
+  }
+}
+
+/* Floating accessibility and privacy controls */
+.accessibility-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: var(--radius-full);
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+  z-index: 1500;
+}
+
+.accessibility-panel {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.5rem;
+  width: min(320px, calc(100vw - 2rem));
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5);
+  z-index: 1500;
+}
+
+.accessibility-panel h2 {
+  font-size: var(--text-md);
+  margin-bottom: var(--space-4);
+}
+
+.accessibility-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.accessibility-actions button {
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-mid);
+  border-radius: var(--radius-md);
+  padding: 0.55rem 0.7rem;
+  font-size: var(--text-sm);
+}
+
+.privacy-consent {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1400;
+}
+
+.privacy-consent-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--space-5);
+}
+
+.privacy-consent-inner h2 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+.privacy-consent-actions {
+  margin-top: var(--space-4);
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 820px) {
+  .compliance-grid {
+    grid-template-columns: 1fr;
   }
 }
